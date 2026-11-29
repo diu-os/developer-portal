@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DIU OS — Author a gene</title>
-  <meta name="description" content="Independent verification of computational and AI-generated scientific claims. Check a gene.json offline with diu-cli 0.4.0 (cargo install diu-cli) and diu-kernel 0.3.0. No public HTTP API or MCP server on this host.">
+  <meta name="description" content="Independent verification of computational and AI-generated scientific claims. Check a gene.json offline with diu-cli 0.5.0 (cargo install diu-cli) and diu-kernel 0.4.0. No public HTTP API or MCP server on this host.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=IBM+Plex+Sans:wght@200;400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -109,30 +109,31 @@
       You need Rust (stable). One command installs <span class="mono">diu</span>, the command-line tool,
       from crates.io. It runs Gate 1 with the same code the server runs, offline, with no account.
     </p>
-    <pre>cargo install diu-cli --version 0.4.0 --locked
-diu --version        # diu 0.4.0 (diu-kernel 0.3.0)
+    <pre>cargo install diu-cli --version 0.5.0 --locked
+diu --version        # diu 0.5.0 (diu-kernel 0.4.0)
 diu new my_gene
 diu test my_gene/gene.json
 diu import my_gene/gene.json</pre>
     <p class="lede">
       <span class="mono">diu import</span> prints the candidate pin: identity, revision, content hash.
-      Source: <a href="https://github.com/diu-os/diu-cli">diu-os/diu-cli</a>, tag <span class="mono">v0.4.0</span>, Apache-2.0.
+      Source: <a href="https://github.com/diu-os/diu-cli">diu-os/diu-cli</a>, tag <span class="mono">v0.5.0</span>, Apache-2.0.
     </p>
     <p class="lede">
-      Gate 1 checks shape and length, not meaning. Placeholder texts, an invented ORCID and an invented DOI
-      in the right shape all pass. Read the file before you trust a PASS.
-      <span class="mono">diu publish</span> does not work yet; it is not part of this path.
+      Gate 1 checks shape, not meaning. Since kernel 0.4.0 it refuses template <span class="mono">REPLACE</span> texts
+      and an ORCID with a wrong check digit, but an invented ORCID with a correct check digit and an invented DOI
+      in the right shape still pass offline. Read the file before you trust a PASS.
+      <span class="mono">diu publish --engine engine.py</span> publishes to an instance with an account; it is not part of this path.
     </p>
 
     <h2>Or clone the kernel</h2>
     <p class="lede">
-      The pin is git tag <span class="mono">v0.3.0</span>,
-      commit <span class="mono">483298f906dd8b13e9f46769b1149ffc21dff80a</span>.
-      The same version is on crates.io as <span class="mono">diu-kernel = "0.3"</span>.
+      The pin is git tag <span class="mono">v0.4.0</span>,
+      commit <span class="mono">8ba737bd2962fd30e4d5e43ecbf5b0dbf48650be</span>.
+      The same version is on crates.io as <span class="mono">diu-kernel = "0.4"</span>.
     </p>
     <pre>git clone https://github.com/diu-os/diu-kernel.git
 cd diu-kernel
-git checkout v0.3.0
+git checkout v0.4.0
 cargo test</pre>
     <p class="lede">
       <span class="mono">cargo test</span> compiles the library you are about to call:
@@ -167,7 +168,7 @@ cargo test</pre>
   </main>
   <footer>
     <div class="wrap">
-      <p>© 2026 DIU OS. Kernel v0.3.0 and CLI v0.4.0, Apache-2.0. Platform source is not in this organization.</p>
+      <p>© 2026 DIU OS. Kernel v0.4.0 and CLI v0.5.0, Apache-2.0. Platform source is not in this organization.</p>
     </div>
   </footer>
 </body>
