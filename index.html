@@ -66,6 +66,7 @@
           <li><a href="https://diu-os.org">Charter</a></li>
           <li><a href="https://github.com/diu-os/diu-kernel">Kernel</a></li>
           <li><a href="https://diu-os.com/#/write-your-gene">Questionnaire</a></li>
+          <li><a href="https://diu-os.com/#/recheck">Re-check</a></li>
         </ul>
       </nav>
     </div>
@@ -148,6 +149,17 @@ cargo test</pre>
       asks for the passport in ordinary language and downloads <span class="mono">gene.json</span>.
       It does not run the model and it does not upload the file.
     </p>
+
+    <h2>Re-check an exported result</h2>
+    <p class="lede">
+      The kernel checks a passport. To check a <em>result</em> — an export of a recorded run, a manifest and a CSV —
+      use <a href="https://github.com/diu-os/recheck">diu-os/recheck</a>: one Python file, standard library only,
+      Python 3.8 or newer, Apache-2.0. It recomputes every digest of the export; for Rosenzweig–MacArthur it also
+      solves the model again and recomputes R² and the verdict. No account, no network, no DIU OS code.
+      What a match proves and what it does not:
+      <a href="https://diu-os.com/#/recheck">diu-os.com/#/recheck</a>.
+    </p>
+    <pre>python3 -I recheck.py MANIFEST.json TIMESERIES.csv --reexecute</pre>
 
     <h2>License</h2>
     <p class="lede">
